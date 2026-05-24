@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>logas.id — Academic Excellence</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal:#0d7377; --teal-light:#14a085; --teal-dark:#095c60;
+  --red:#c0392b; --red-light:#e74c3c;
+  --grey-100:#f7f8fa; --grey-200:#eaedf0; --grey-300:#d0d5de;
+  --grey-500:#8892a4; --grey-700:#4a5568; --grey-900:#1a202c;
+  --white:#ffffff; --card-border:#d8dce8;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',sans-serif;
+  --shadow-sm:0 1px 4px rgba(0,0,0,.07);
+  --shadow-md:0 4px 16px rgba(0,0,0,.10);
+  --shadow-lg:0 8px 32px rgba(0,0,0,.13);
+  --radius:12px; --radius-sm:7px;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);background:var(--grey-100);color:var(--grey-900);min-height:100vh;}
+
+/* PAGE SYSTEM */
+.page{display:none;min-height:100vh;flex-direction:column;}
+.page.active{display:flex;}
+
+/* HEADER */
+header{background:var(--white);border-bottom:1.5px solid var(--grey-200);padding:0 2.5rem;height:64px;
+  display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;
+  box-shadow:var(--shadow-sm);}
+.logo{font-family:var(--font-display);font-size:1.5rem;font-weight:700;color:var(--teal);
+  letter-spacing:-0.5px;cursor:pointer;}
+.logo span{color:var(--red);}
+nav{display:flex;gap:0.25rem;align-items:center;}
+nav a{font-size:0.875rem;font-weight:500;color:var(--grey-700);text-decoration:none;
+  padding:0.4rem 0.85rem;border-radius:var(--radius-sm);transition:background .18s,color .18s;cursor:pointer;}
+nav a:hover,nav a.active{background:var(--grey-100);color:var(--teal);}
+.header-cta{background:var(--teal)!important;color:var(--white)!important;border-radius:8px!important;
+  padding:0.4rem 1.1rem!important;font-weight:600!important;}
+.header-cta:hover{background:var(--teal-dark)!important;}
+
+/* FOOTER */
+footer{background:var(--grey-900);color:var(--grey-500);text-align:center;padding:1.1rem 2rem;
+  font-size:0.8rem;letter-spacing:0.04em;font-family:'Courier New',monospace;margin-top:auto;}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.7rem 1.75rem;border-radius:50px;
+  font-family:var(--font-body);font-size:0.92rem;font-weight:600;cursor:pointer;
+  border:2px solid transparent;transition:all .2s;text-decoration:none;}
+.btn-primary{background:var(--teal);color:var(--white);border-color:var(--teal);}
+.btn-primary:hover{background:var(--teal-dark);border-color:var(--teal-dark);}
+.btn-outline{background:transparent;color:var(--white);border-color:rgba(255,255,255,0.6);}
+.btn-outline:hover{background:rgba(255,255,255,0.15);}
+
+/* TYPOGRAPHY */
+.section-title{font-family:var(--font-display);font-size:2rem;font-weight:700;color:var(--grey-900);margin-bottom:0.4rem;}
+.section-sub{font-size:0.97rem;color:var(--grey-500);margin-bottom:2.5rem;}
+
+/* PAGE 1 BERANDA */
+.hero{position:relative;min-height:520px;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:1;}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(120deg,#0d7377 0%,#095c60 40%,#1a202c 100%);}
+.hero-overlay{position:absolute;inset:0;
+  background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");}
+.hero-arch{position:absolute;bottom:0;left:0;right:0;height:90px;background:var(--grey-100);clip-path:ellipse(60% 100% at 50% 100%);}
+.hero-content{position:relative;z-index:1;text-align:center;padding:3rem 2rem;}
+.hero-box{display:inline-block;background:rgba(255,255,255,0.10);border:1.5px solid rgba(255,255,255,0.3);
+  border-radius:var(--radius);padding:2.5rem 3rem;max-width:620px;backdrop-filter:blur(6px);}
+.hero-box h1{font-family:var(--font-display);font-size:2rem;color:var(--white);font-weight:700;line-height:1.25;margin-bottom:1rem;}
+.hero-box p{color:rgba(255,255,255,0.82);font-size:0.97rem;line-height:1.7;margin-bottom:2rem;}
+.hero-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+
+.features{background:var(--grey-100);padding:4rem 3rem 3rem;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:900px;margin:0 auto;}
+.feat-card{background:var(--white);border:1.5px solid var(--card-border);border-radius:var(--radius);
+  padding:1.75rem;text-align:center;box-shadow:var(--shadow-sm);transition:box-shadow .2s,transform .2s;}
+.feat-card:hover{box-shadow:var(--shadow-md);transform:translateY(-2px);}
+.feat-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--teal),var(--teal-light));
+  border-radius:14px;display:flex;align-items:center;justify-content:center;margin:0 auto 1rem;font-size:1.5rem;}
+.feat-card h3{font-weight:600;font-size:0.97rem;color:var(--grey-900);margin-bottom:0.5rem;}
+.feat-card p{font-size:0.85rem;color:var(--grey-500);line-height:1.6;}
+
+/* PAGE 2 PETUNJUK */
+.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1.5px solid var(--card-border);
+  border-radius:var(--radius);overflow:hidden;background:var(--white);box-shadow:var(--shadow-sm);
+  max-width:1000px;margin:0 auto;}
+.step-col{padding:2rem 1.75rem;border-right:1.5px solid var(--grey-200);}
+.step-col:last-child{border-right:none;}
+.step-num{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;
+  background:var(--red);color:var(--white);border-radius:50%;font-weight:700;font-size:1rem;margin-bottom:1rem;}
+.step-icon{font-size:2.2rem;margin-bottom:1rem;display:block;}
+.step-col h3{font-family:var(--font-display);font-size:1.1rem;font-weight:600;color:var(--grey-900);margin-bottom:0.75rem;}
+.step-col p{font-size:0.875rem;color:var(--grey-500);line-height:1.7;}
+.step-accent{width:32px;height:3px;background:var(--red);border-radius:2px;margin-bottom:1rem;}
+.info-box{background:linear-gradient(135deg,#f0fafb,#e6f7f7);border:1.5px solid #b2dfdf;
+  border-radius:var(--radius);padding:1.5rem 2rem;margin:2rem auto 0;max-width:1000px;
+  display:flex;align-items:center;gap:1rem;}
+.info-box .icon{font-size:1.5rem;}
+.info-box p{font-size:0.875rem;color:var(--teal-dark);line-height:1.6;}
+
+/* PAGE 3 LAYANAN */
+.services-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:900px;margin:0 auto;}
+.service-card{background:var(--white);border:1.5px solid var(--card-border);border-radius:var(--radius);
+  overflow:hidden;box-shadow:var(--shadow-sm);cursor:pointer;transition:box-shadow .2s,transform .2s;}
+.service-card:hover{box-shadow:var(--shadow-md);transform:translateY(-3px);}
+.service-card-img{height:200px;display:flex;align-items:center;justify-content:center;font-size:5rem;}
+.univ-img{background:linear-gradient(135deg,#0d7377 0%,#095c60 100%);}
+.fak-img{background:linear-gradient(135deg,#c0392b 0%,#8e1a12 100%);}
+.service-card-label{font-size:0.7rem;font-weight:700;letter-spacing:0.12em;color:var(--grey-500);padding:1.5rem 1.75rem 0;}
+.service-card h3{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--grey-900);padding:0.5rem 1.75rem 0;}
+.service-card p{font-size:0.875rem;color:var(--grey-500);padding:0.75rem 1.75rem 1.75rem;line-height:1.65;}
+
+/* PAGES 4 & 5 DETAIL */
+.service-detail-content{padding:3.5rem 3rem;flex:1;}
+.service-detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;max-width:1000px;margin:0 auto;}
+.service-detail-card{background:var(--white);border:1.5px solid var(--card-border);border-radius:var(--radius);
+  padding:1.75rem;box-shadow:var(--shadow-sm);display:flex;flex-direction:column;align-items:flex-start;transition:box-shadow .2s;}
+.service-detail-card:hover{box-shadow:var(--shadow-md);}
+.card-icon{width:50px;height:50px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;margin-bottom:1rem;}
+.icon-red{background:#fdf0ef;} .icon-teal{background:#e8f7f7;}
+.service-detail-card h3{font-weight:700;font-size:1rem;color:var(--grey-900);margin-bottom:0.6rem;}
+.service-detail-card p{font-size:0.85rem;color:var(--grey-500);line-height:1.65;flex:1;}
+.service-detail-card .svc-btn{margin-top:1.25rem;display:inline-flex;align-items:center;gap:0.4rem;
+  padding:0.55rem 1.25rem;border:none;border-radius:7px;background:var(--teal);color:var(--white);
+  font-family:var(--font-body);font-size:0.82rem;font-weight:600;cursor:pointer;transition:background .18s;}
+.service-detail-card .svc-btn:hover{background:var(--teal-dark);}
+
+/* PAGE 6 CEK RUANGAN */
+#page-ruangan .page-content{display:grid;grid-template-columns:300px 1fr;flex:1;gap:0;min-height:0;}
+.sidebar{background:var(--white);border-right:1.5px solid var(--grey-200);padding:2rem;overflow-y:auto;}
+.sidebar-title{font-size:0.7rem;font-weight:700;letter-spacing:0.14em;color:var(--grey-500);text-transform:uppercase;margin-bottom:1.25rem;}
+.filter-group{margin-bottom:1.5rem;}
+.filter-label{font-size:0.8rem;font-weight:600;color:var(--grey-700);margin-bottom:0.5rem;display:flex;align-items:center;gap:0.35rem;}
+.filter-label .dot{width:6px;height:6px;background:var(--red);border-radius:50%;display:inline-block;}
+.sidebar select,.sidebar input[type="date"]{width:100%;padding:0.6rem 0.85rem;border:1.5px solid var(--grey-300);
+  border-radius:var(--radius-sm);font-family:var(--font-body);font-size:0.85rem;color:var(--grey-700);
+  background:var(--grey-100);outline:none;cursor:pointer;transition:border-color .18s;}
+.sidebar select:focus,.sidebar input[type="date"]:focus{border-color:var(--teal);}
+.checkbox-group{display:flex;flex-direction:column;gap:0.4rem;}
+.checkbox-item{display:flex;align-items:center;gap:0.6rem;font-size:0.84rem;color:var(--grey-700);cursor:pointer;}
+.checkbox-item input[type="checkbox"]{accent-color:var(--teal);width:15px;height:15px;}
+.popular-locations{margin-top:1.75rem;}
+.popular-locations h4{font-size:0.78rem;font-weight:700;color:var(--grey-500);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.85rem;}
+.location-item{padding:0.65rem 0.75rem;border-radius:var(--radius-sm);margin-bottom:0.4rem;cursor:pointer;transition:background .15s;display:flex;align-items:center;gap:0.6rem;}
+.location-item:hover{background:var(--grey-100);}
+.location-item .loc-dot{width:8px;height:8px;border-radius:50%;background:var(--teal);flex-shrink:0;}
+.location-item span{font-size:0.83rem;color:var(--grey-700);}
+.location-item .loc-sub{font-size:0.74rem;color:var(--grey-500);display:block;}
+.calendar-area{padding:2rem;overflow-y:auto;background:var(--grey-100);}
+.cal-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;}
+.cal-title{font-family:var(--font-display);font-size:1.25rem;font-weight:700;color:var(--grey-900);}
+.cal-nav{display:flex;gap:0.5rem;}
+.cal-nav button{width:34px;height:34px;border:1.5px solid var(--grey-300);background:var(--white);
+  border-radius:8px;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:background .15s;}
+.cal-nav button:hover{background:var(--grey-200);}
+.calendar-grid{background:var(--white);border-radius:var(--radius);border:1.5px solid var(--card-border);overflow:hidden;box-shadow:var(--shadow-sm);}
+.cal-weekdays{display:grid;grid-template-columns:repeat(7,1fr);background:var(--grey-200);}
+.cal-weekday{text-align:center;padding:0.75rem;font-size:0.75rem;font-weight:700;color:var(--grey-700);text-transform:uppercase;letter-spacing:0.06em;}
+.cal-days{display:grid;grid-template-columns:repeat(7,1fr);}
+.cal-day{min-height:80px;padding:0.6rem;border-right:1px solid var(--grey-200);border-bottom:1px solid var(--grey-200);cursor:pointer;transition:background .15s;position:relative;}
+.cal-day:hover{background:var(--grey-100);}
+.cal-day.empty{background:var(--grey-100);cursor:default;}
+.cal-day .day-num{font-size:0.82rem;font-weight:600;color:var(--grey-700);margin-bottom:0.35rem;}
+.cal-day.today .day-num{background:var(--teal);color:var(--white);width:24px;height:24px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:0.78rem;}
+.slot{font-size:0.68rem;padding:2px 5px;border-radius:4px;margin-bottom:2px;font-weight:500;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.slot-avail{background:#d0f0ed;color:var(--teal-dark);}
+.slot-urgent{background:#fde8e7;color:var(--red);}
+.slot-booked{background:var(--grey-200);color:var(--grey-500);}
+
+/* PAGE 7 BOOKING */
+.booking-content{padding:3rem;flex:1;max-width:760px;margin:0 auto;width:100%;}
+.form-section{background:var(--white);border:1.5px solid var(--card-border);border-radius:var(--radius);
+  padding:2rem;margin-bottom:1.75rem;box-shadow:var(--shadow-sm);}
+.form-section-title{font-size:0.72rem;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;
+  color:var(--grey-500);margin-bottom:1.5rem;padding-bottom:0.75rem;border-bottom:1.5px solid var(--grey-200);}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;}
+.form-group.full{grid-column:1/-1;}
+.form-group label{font-size:0.82rem;font-weight:600;color:var(--grey-700);}
+.form-group input,.form-group select,.form-group textarea{padding:0.65rem 1rem;border:1.5px solid var(--grey-300);
+  border-radius:var(--radius-sm);font-family:var(--font-body);font-size:0.875rem;color:var(--grey-900);
+  background:var(--grey-100);outline:none;transition:border-color .18s,background .18s;}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--teal);background:var(--white);}
+.form-group textarea{resize:vertical;min-height:90px;}
+.upload-area{border:2px dashed var(--grey-300);border-radius:var(--radius);padding:2.5rem 1.5rem;
+  text-align:center;background:var(--grey-100);cursor:pointer;transition:border-color .2s,background .2s;}
+.upload-area:hover{border-color:var(--teal);background:#f0fafb;}
+.upload-icon{font-size:2.5rem;margin-bottom:0.75rem;}
+.upload-area p{font-size:0.875rem;color:var(--grey-500);margin-bottom:0.75rem;}
+.upload-btn-label{display:inline-flex;align-items:center;gap:0.4rem;padding:0.55rem 1.25rem;
+  border:1.5px solid var(--grey-300);border-radius:7px;background:var(--white);
+  font-family:var(--font-body);font-size:0.82rem;font-weight:600;color:var(--grey-700);cursor:pointer;transition:all .18s;}
+.upload-btn-label:hover{border-color:var(--teal);color:var(--teal);}
+.file-hint{font-size:0.75rem;color:var(--grey-500);margin-top:0.6rem;display:block;}
+.submit-area{text-align:center;}
+.submit-btn{display:inline-flex;align-items:center;gap:0.5rem;padding:0.85rem 2.5rem;
+  border:none;border-radius:50px;background:var(--teal);color:var(--white);font-family:var(--font-body);
+  font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 4px 16px rgba(13,115,119,0.3);transition:all .2s;}
+.submit-btn:hover{background:var(--teal-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(13,115,119,0.4);}
+</style>
+</head>
+<body>
+
+<!-- ===== PAGE 1: BERANDA ===== -->
+<div class="page active" id="page-beranda">
+  <header>
+    <div class="logo" onclick="showPage('beranda')">logas<span>.</span>id</div>
+    <nav>
+      <a onclick="showPage('beranda')" class="active">Beranda</a>
+      <a onclick="showPage('petunjuk')">Petunjuk</a>
+      <a onclick="showPage('layanan')">Layanan</a>
+      <a onclick="showPage('ruangan')">Cek Ruangan</a>
+      <a onclick="showPage('booking')" class="header-cta">Booking</a>
+    </nav>
+  </header>
+  <div class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-arch"></div>
+    <div class="hero-content">
+      <div class="hero-box">
+        <h1>Welcome to logas.id<br>Your Gateway to Academic Excellence</h1>
+        <p>Platform layanan akademik terpadu Universitas logas.id — tempat mahasiswa mengakses ruang, layanan, dan sumber daya kampus dengan mudah, cepat, dan efisien dari satu portal.</p>
+        <div class="hero-buttons">
+          <button class="btn btn-primary" onclick="showPage('booking')">🗓 Start Room Booking</button>
+          <button class="btn btn-outline" onclick="showPage('layanan')">✦ Explore Services</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="features">
+    <div style="text-align:center;margin-bottom:2rem;">
+      <div class="section-title">Kenapa logas.id?</div>
+      <div class="section-sub">Semua kebutuhan akademikmu dalam satu platform</div>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">🏫</div>
+        <h3>judul</h3>
+        <p>lorem ipsum dolor sit amet.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">📚</div>
+        <h3>judul</h3>
+        <p>lorem ipsum dolor sit amet.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎓</div>
+        <h3>judul</h3>
+        <p>lorem ipsum dolor sit amet.</p>
+      </div>
+    </div>
+  </div>
+  <footer>LOGAS.ID - KELOMPOK 3</footer>
+</div>
+
+<!-- ===== PAGE 2: PETUNJUK ===== -->
+<div class="page" id="page-petunjuk">
+  <header>
+    <div class="logo" onclick="showPage('beranda')">logas<span>.</span>id</div>
+    <nav>
+      <a onclick="showPage('beranda')">Beranda</a>
+      <a onclick="showPage('petunjuk')" class="active">Petunjuk</a>
+      <a onclick="showPage('layanan')">Layanan</a>
+      <a onclick="showPage('ruangan')">Cek Ruangan</a>
+      <a onclick="showPage('booking')" class="header-cta">Booking</a>
+    </nav>
+  </header>
+  <div style="padding:3.5rem 3rem;flex:1;">
+    <div style="max-width:1000px;margin:0 auto;">
+      <div class="section-title">Panduan Layanan &amp; Penggunaan</div>
+      <div class="section-sub">Ikuti langkah-langkah berikut untuk menggunakan platform logas.id dengan optimal</div>
+      <div class="steps-grid">
+        <div class="step-col">
+          <div class="step-num">1</div>
+          <div class="step-accent"></div>
+          <span class="step-icon">📝</span>
+          <h3>Step 1: Registrasi Akun</h3>
+          <p>Daftarkan diri menggunakan email institusional kampus Anda. Verifikasi akun melalui tautan yang dikirim ke email, lalu lengkapi profil mahasiswa dengan NIM dan program studi agar layanan dapat diakses penuh.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-num">2</div>
+          <div class="step-accent"></div>
+          <span class="step-icon">🔍</span>
+          <h3>Step 2: Pilih Layanan</h3>
+          <p>Jelajahi menu Layanan untuk menemukan layanan universitas atau fakultas yang Anda butuhkan. Gunakan filter untuk mempersempit pilihan berdasarkan kategori, lokasi, atau ketersediaan waktu yang sesuai.</p>
+        </div>
+        <div class="step-col">
+          <div class="step-num">3</div>
+          <div class="step-accent"></div>
+          <span class="step-icon">✅</span>
+          <h3>Step 3: Submit &amp; Konfirmasi</h3>
+          <p>Lengkapi formulir pengajuan dengan data akurat, lampirkan dokumen pendukung jika diperlukan, lalu kirimkan permohonan. Notifikasi status akan dikirim ke email dan dashboard akun Anda secara otomatis.</p>
+        </div>
+      </div>
+      <div class="info-box">
+        <div class="icon">💡</div>
+        <p>Butuh bantuan? Tim support logas.id siap membantu melalui fitur Live Chat pada jam kerja (Senin–Jumat, 08.00–17.00 WIB) atau hubungi email <strong>support@logas.id</strong></p>
+      </div>
+    </div>
+  </div>
+  <footer>LOGAS.ID - KELOMPOK 3</footer>
+</div>
+
+<!-- ===== PAGE 3: LAYANAN ===== -->
+<div class="page" id="page-layanan">
+  <header>
+    <div class="logo" onclick="showPage('beranda')">logas<span>.</span>id</div>
+    <nav>
+      <a onclick="showPage('beranda')">Beranda</a>
+      <a onclick="showPage('petunjuk')">Petunjuk</a>
+      <a onclick="showPage('layanan')" class="active">Layanan</a>
+      <a onclick="showPage('ruangan')">Cek Ruangan</a>
+      <a onclick="showPage('booking')" class="header-cta">Booking</a>
+    </nav>
+  </header>
+  <div style="padding:3.5rem 3rem;flex:1;">
+    <div style="max-width:900px;margin:0 auto;">
+      <div class="section-title">Akses Layanan Akademik</div>
+      <div class="section-sub">Pilih kategori layanan yang Anda butuhkan</div>
+      <div class="services-grid">
+        <div class="service-card" onclick="showPage('layanan-univ')">
+          <div class="service-card-img univ-img">🏛️</div>
+          <div class="service-card-label">UNIVERSITAS</div>
+          <h3>Peminjaman gedung tingkat Universitas</h3>
+          <p>lorem ipsum dolor sit amet.</p>
+        </div>
+        <div class="service-card" onclick="showPage('layanan-fak')">
+          <div class="service-card-img fak-img">🎓</div>
+          <div class="service-card-label">FAKULTAS</div>
+          <h3>Peminjaman gedung tingkat Fakultas</h3>
+          <p>lore ipsum dolor sit amet.lore ipsum dolor sit amet.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>LOGAS.ID - KELOMPOK 3</footer>
+</div>
+
+<!-- ===== PAGE 4: LAYANAN FAKULTAS ===== -->
+<div class="page" id="page-layanan-fak">
+  <header>
+    <div class="logo" onclick="showPage('beranda')">logas<span>.</span>id</div>
+    <nav>
+      <a onclick="showPage('beranda')">Beranda</a>
+      <a onclick="showPage('petunjuk')">Petunjuk</a>
+      <a onclick="showPage('layanan')" class="active">Layanan</a>
+      <a onclick="showPage('ruangan')">Cek Ruangan</a>
+      <a onclick="showPage('booking')" class="header-cta">Booking</a>
+    </nav>
+  </header>
+  <div class="service-detail-content">
+    <div style="max-width:1000px;margin:0 auto;">
+      <div style="margin-bottom:0.75rem;"><a onclick="showPage('layanan')" style="font-size:0.82rem;color:var(--grey-500);cursor:pointer;">← Kembali ke Layanan</a></div>
+      <div class="section-title">Layanan Peminjaman gedung tingkat Fakultas</div>
+      <div class="section-sub">lorem ipsum dolor sit amet.</div>
+      <div class="service-detail-grid">
+        <div class="service-detail-card">
+          <div class="card-icon icon-red">📋</div>
+          <h3>Administrasi Akademik</h3>
+          <p>Pengurusan surat keterangan mahasiswa, transkrip nilai sementara, perubahan KRS, dan dokumen administrasi fakultas lainnya dengan proses cepat dan terdigitalisasi.</p>
+        </div>
+        <div class="service-detail-card" style="border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,115,119,.08);">
+          <div class="card-icon icon-teal">🧑‍🏫</div>
+          <h3>Bimbingan Akademik Fakultas</h3>
+          <p>Jadwalkan sesi konsultasi dengan dosen pembimbing akademik (PA) atau dosen pengampu. Tersedia slot tatap muka dan virtual meeting sesuai ketersediaan dosen.</p>
+          <button class="svc-btn">Request Faculty Service</button>
+        </div>
+        <div class="service-detail-card">
+          <div class="card-icon icon-red">🔬</div>
+          <h3>Dukungan Laboratorium</h3>
+          <p>Booking waktu penggunaan lab riset, peminjaman peralatan laboratorium, serta akses ke asisten lab untuk mendukung kegiatan praktikum dan penelitian skripsi atau tesis.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>#halaman LAYANAN FAKULTAS</footer>
+</div>
+
+<!-- ===== PAGE 5: LAYANAN UNIVERSITAS ===== -->
+<div class="page" id="page-layanan-univ">
+  <header>
+    <div class="logo" onclick="showPage('beranda')">logas<span>.</span>id</div>
+    <nav>
+      <a onclick="showPage('beranda')">Beranda</a>
+      <a onclick="showPage('petunjuk')">Petunjuk</a>
+      <a onclick="showPage('layanan')" class="active">Layanan</a>
+      <a onclick="showPage('ruangan')">Cek Ruangan</a>
+      <a onclick="showPage('booking')" class="header-cta">Booking</a>
+    </nav>
+  </header>
+  <div class="service-detail-content">
+    <div style="max-width:1000px;margin:0 auto;">
+      <div style="margin-bottom:0.75rem;"><a onclick="showPage('layanan')" style="font-size:0.82rem;color:var(--grey-500);cursor:pointer;">← Kembali ke Layanan</a></div>
+      <div class="section-title">Layanan Seluruh Universitas</div>
+      <div class="section-sub">Fasilitas dan layanan yang dapat diakses oleh seluruh mahasiswa universitas</div>
+      <div class="service-detail-grid">
+        <div class="service-detail-card">
+          <div class="card-icon icon-teal">📖</div>
+          <h3>Akses Perpustakaan Digital</h3>
+          <p>Jelajahi koleksi jutaan e-book, jurnal internasional, dan repositori penelitian dari database terkemuka seperti Scopus, IEEE Xplore, dan ProQuest yang dapat diakses 24 jam.</p>
+        </div>
+        <div class="service-detail-card" style="border-color:var(--teal);box-shadow:0 0 0 3px rgba(13,115,119,.08);">
+          <div class="card-icon icon-teal">🎓</div>
+          <h3>Beasiswa &amp; Bantuan Keuangan</h3>
+          <p>Temukan dan ajukan beasiswa internal maupun eksternal, program keringanan UKT, pinjaman dana pendidikan, dan program kerja sambil kuliah yang tersedia di universitas.</p>
+          <button class="svc-btn">Go to Service Portal</button>
+        </div>
+        <div class="service-detail-card">
+          <div class="card-icon icon-teal">🤝</div>
+          <h3>Student Success Center</h3>
+          <p>Akses layanan konseling psikologis, tutoring akademik, pelatihan soft skill, dan program mentoring karier yang mendukung keberhasilan studi dan profesionalisme Anda.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer>#halaman LAYANAN UNIVERSITAS</footer>
+</div>
+
+<!-- ===== PAGE 6: CEK RUANGAN ===== -->
+<div class="page" id="page-ruangan">
+  <header>
+    <div class="logo" onclick="showPage('beranda')">logas<span>.</span>id</div>
+    <nav>
+      <a onclick="showPage('beranda')">Beranda</a>
+      <a onclick="showPage('petunjuk')">Petunjuk</a>
+      <a onclick="showPage('layanan')">Layanan</a>
+      <a onclick="showPage('ruangan')" class="active">Cek Ruangan</a>
+      <a onclick="showPage('booking')" class="header-cta">Booking</a>
+    </nav>
+  </header>
+  <div class="page-content" style="display:grid;grid-template-columns:300px 1fr;flex:1;">
+    <div class="sidebar">
+      <div class="sidebar-title">⚙ Filter Ruangan</div>
+      <div class="filter-group">
+        <div class="filter-label"><span class="dot"></span> Fakultas</div>
+        <select><option>Semua Fakultas</option><option>Teknik &amp; Ilmu Komputer</option><option>Ekonomi &amp; Bisnis</option><option>Ilmu Sosial</option><option>Kedokteran</option></select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label"><span class="dot"></span> Tipe Ruangan</div>
+        <select><option>Semua Tipe</option><option>Ruang Kelas</option><option>Laboratorium</option><option>Aula / Auditorium</option><option>Ruang Seminar</option><option>Ruang Rapat</option></select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label"><span class="dot"></span> Kapasitas</div>
+        <select><option>Semua Kapasitas</option><option>1–15 orang</option><option>16–40 orang</option><option>41–100 orang</option><option>&gt; 100 orang</option></select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label"><span class="dot"></span> Lantai</div>
+        <select><option>Semua Lantai</option><option>Lantai 1</option><option>Lantai 2</option><option>Lantai 3</option><option>Lantai 4+</option></select>
+      </div>
+      <div class="filter-group">
+        <div class="filter-label"><span class="dot"></span> Tanggal</div>
+        <input type="date" value="2026-05-23">
+      </div>
+      <div class="filter-group">
+        <div class="filter-label"><span class="dot"></span> Fasilitas</div>
+        <div class="checkbox-group">
+          <label class="checkbox-item"><input type="checkbox" checked> Proyektor</label>
+          <label class="checkbox-item"><input type="checkbox"> AC / Pendingin Udara</label>
+          <label class="checkbox-item"><input type="checkbox"> Wi-Fi Dedicated</label>
+          <label class="checkbox-item"><input type="checkbox"> Papan Tulis</label>
+          <label class="checkbox-item"><input type="checkbox"> Komputer / PC</label>
+        </div>
+      </div>
+      <div class="popular-locations">
+        <h4>📍 Lokasi Populer</h4>
+        <div class="location-item"><span class="loc-dot"></span><div><span>Gedung A — Teknik</span><span class="loc-sub">12 ruang tersedia hari ini</span></div></div>
+        <div class="location-item"><span class="loc-dot"></span><div><span>Perpustakaan Pusat</span><span class="loc-sub">5 ruang diskusi tersedia</span></div></div>
+        <div class="location-item"><span class="loc-dot"></span><div><span>Gedung Rektorat</span><span class="loc-sub">Ruang rapat VIP, 3 tersedia</span></div></div>
+        <div class="location-item"><span class="loc-dot"></span><div><span>Lab Komputer B3</span><span class="loc-sub">Kapasitas 40, 1 slot pagi</span></div></div>
+      </div>
+    </div>
+    <div class="calendar-area">
+      <div class="cal-header">
+        <div class="cal-title">🗓 Kalender Booking — Mei 2026</div>
+        <div class="cal-nav"><button>‹</button><button>›</button></div>
+      </div>
+      <div style="display:flex;gap:1rem;margin-bottom:1rem;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;color:var(--grey-700);"><span style="width:12px;height:12px;border-radius:3px;background:#d0f0ed;display:inline-block;"></span> Tersedia</div>
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;color:var(--grey-700);"><span style="width:12px;height:12px;border-radius:3px;background:#fde8e7;display:inline-block;"></span> Prioritas / Mendesak</div>
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.78rem;color:var(--grey-700);"><span style="width:12px;height:12px;border-radius:3px;background:var(--grey-200);display:inline-block;"></span> Sudah Dipesan</div>
+      </div>
+      <div class="calendar-grid">
+        <div class="cal-weekdays">
+          <div class="cal-weekday">Min</div><div class="cal-weekday">Sen</div><div class="cal-weekday">Sel</div>
+          <div class="cal-weekday">Rab</div><div class="cal-weekday">Kam</div><div class="cal-weekday">Jum</div><div class="cal-weekday">Sab</div>
+        </div>
+        <div class="cal-days" id="calDays"></div>
+      </div>
+    </div>
+  </div>
+  <footer>#halaman CEK RUANGAN</footer>
+</div>
+
+<!-- ===== PAGE 7: BOOKING ===== -->
+<div class="page" id="page-booking">
+  <header>
+    <div class="logo" onclick="showPage('beranda')">logas<span>.</span>id</div>
+    <nav>
+      <a onclick="showPage('beranda')">Beranda</a>
+      <a onclick="showPage('petunjuk')">Petunjuk</a>
+      <a onclick="showPage('layanan')">Layanan</a>
+      <a onclick="showPage('ruangan')">Cek Ruangan</a>
+      <a onclick="showPage('booking')" class="header-cta active">Booking</a>
+    </nav>
+  </header>
+  <div class="booking-content">
+    <div class="section-title" style="margin-bottom:0.4rem;">Form Booking Ruangan</div>
+    <div class="section-sub">Isi data diri dan unggah dokumen persetujuan untuk mengajukan reservasi</div>
+
+    <div class="form-section">
+      <div class="form-section-title">Form Data Diri</div>
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input type="text" placeholder="Masukkan nama lengkap sesuai KTM">
+        </div>
+        <div class="form-group">
+          <label>NIM (Nomor Induk Mahasiswa)</label>
+          <input type="text" placeholder="Contoh: 2021010001">
+        </div>
+        <div class="form-group">
+          <label>Alamat Email Institusional</label>
+          <input type="email" placeholder="nama@student.logas.id">
+        </div>
+        <div class="form-group">
+          <label>Nomor Telepon / WhatsApp</label>
+          <input type="tel" placeholder="Contoh: 08123456789">
+        </div>
+        <div class="form-group full">
+          <label>Tujuan / Keperluan Booking</label>
+          <textarea placeholder="Jelaskan tujuan penggunaan ruangan secara singkat dan jelas (mis. rapat organisasi mahasiswa, ujian praktikum, seminar terbuka, dsb.)"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <div class="form-section-title">Form Upload File Surat Persetujuan</div>
+      <label class="upload-area" for="fileUpload">
+        <div class="upload-icon">📄</div>
+        <p>Seret dan lepas file di sini, atau klik untuk memilih file</p>
+        <span class="upload-btn-label">📎 Choose File</span>
+        <input type="file" id="fileUpload" accept=".pdf,.doc,.docx" onchange="showFileName(this)">
+        <span class="file-hint" id="fileNameLabel">Format yang diterima: PDF, DOC, DOCX — Maksimal 5 MB</span>
+      </label>
+    </div>
+
+    <div class="submit-area">
+      <button class="submit-btn" onclick="handleSubmit()">🗓 Submit Booking Request</button>
+    </div>
+  </div>
+  <footer>#halaman BOOKING</footer>
+</div>
+
+<script>
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  const target = document.getElementById('page-' + id);
+  if (target) { target.classList.add('active'); window.scrollTo(0,0); }
+}
+
+function showFileName(input) {
+  const label = document.getElementById('fileNameLabel');
+  if (input.files && input.files[0]) {
+    label.textContent = '✓ File dipilih: ' + input.files[0].name;
+    label.style.color = '#0d7377';
+  }
+}
+
+function handleSubmit() {
+  alert('✅ Booking Request berhasil dikirim!\nTim kami akan menghubungi Anda dalam 1x24 jam kerja.');
+}
+
+// Generate calendar days for May 2026
+(function buildCalendar() {
+  const container = document.getElementById('calDays');
+  if (!container) return;
+  const slots = {
+    3: [{t:'Ruang A1',c:'avail'},{t:'Lab B2',c:'avail'}],
+    5: [{t:'Aula Utama',c:'urgent'},{t:'R.Rapat',c:'avail'}],
+    7: [{t:'Lab Komputer',c:'booked'}],
+    10: [{t:'Ruang A3',c:'avail'},{t:'Seminar',c:'avail'},{t:'Lab C1',c:'booked'}],
+    12: [{t:'Aula Kecil',c:'urgent'}],
+    14: [{t:'R.Kelas 201',c:'avail'}],
+    17: [{t:'Lab B1',c:'avail'},{t:'Seminar',c:'booked'}],
+    19: [{t:'Ruang A2',c:'avail'}],
+    21: [{t:'Aula Utama',c:'booked'},{t:'Lab D1',c:'avail'}],
+    23: [{t:'R.Rapat',c:'avail'},{t:'Lab C2',c:'urgent'}],
+    24: [{t:'Ruang A1',c:'avail'}],
+    26: [{t:'Seminar',c:'avail'},{t:'Lab B3',c:'avail'}],
+    28: [{t:'Aula Kecil',c:'booked'}],
+    30: [{t:'R.Kelas 301',c:'avail'}]
+  };
+  // May 2026 starts Thursday (day 4), 31 days
+  const startDay = 4; // 0=Sun
+  let html = '';
+  for (let i = 0; i < startDay; i++) html += '<div class="cal-day empty"></div>';
+  for (let d = 1; d <= 31; d++) {
+    const isToday = d === 23;
+    html += `<div class="cal-day${isToday?' today':''}">`;
+    html += `<div class="day-num">${d}</div>`;
+    if (slots[d]) {
+      slots[d].forEach(s => {
+        html += `<div class="slot slot-${s.c}">${s.t}</div>`;
+      });
+    }
+    html += '</div>';
+  }
+  container.innerHTML = html;
+})();
+</script>
+</body>
+</html>
